@@ -2,305 +2,823 @@
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Kazım Teknar Barcode Generator</title>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Segoe UI', sans-serif; 
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            min-height: 100vh; 
-            padding: 20px; 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
-        .container { max-width: 1200px; margin: 0 auto; }
-        .header { 
-            background: white; 
-            padding: 20px; 
-            border-radius: 15px; 
-            text-align: center; 
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
             margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             border: 3px solid #e94560;
         }
-        .header h1 { color: #e94560; font-size: 28px; }
-        .main-grid { display: grid; grid-template-columns: 400px 1fr; gap: 20px; }
-        @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
-        .panel { 
-            background: white; 
-            border-radius: 15px; 
-            padding: 20px; 
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+        .header h1 {
+            color: #e94560;
+            font-size: 26px;
+            margin-bottom: 5px;
         }
-        .panel-title { 
-            font-size: 16px; 
-            font-weight: bold; 
-            color: #e94560; 
+
+        .header p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #e94560;
             margin-bottom: 15px;
             padding-bottom: 10px;
             border-bottom: 3px solid #e94560;
         }
-        .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        @media (max-width: 500px) { .ai-grid { grid-template-columns: 1fr; } }
-        .ai-box { 
-            background: #f8f9fa; 
-            border: 2px solid #e0e0e0; 
-            border-radius: 10px; 
-            padding: 12px; 
+
+        .tab-buttons {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
         }
-        .ai-label { display: flex; justify-content: space-between; margin-bottom: 5px; }
-        .ai-code { 
-            background: #e94560; 
-            color: white; 
-            padding: 3px 8px; 
-            border-radius: 5px; 
-            font-size: 12px; 
-            font-weight: bold;
-        }
-        .ai-name { font-size: 11px; color: #666; }
-        input { 
-            width: 100%; 
-            padding: 10px; 
-            border: none; 
-            background: transparent;
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-        }
-        .btn { 
-            width: 100%; 
-            padding: 15px; 
-            border: none; 
-            border-radius: 10px; 
-            font-size: 15px; 
-            font-weight: 700; 
-            cursor: pointer; 
-            margin-bottom: 10px;
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e94560;
+            background: white;
+            color: #e94560;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
             transition: all 0.3s;
         }
-        .btn-primary { background: #e94560; color: white; }
-        .btn-print { background: #2196F3; color: white; }
-        .btn-zebra { background: #000; color: #ffc107; border: 2px solid #ffc107; }
-        .barcode-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
-            gap: 15px; 
+
+        .tab-btn.active {
+            background: #e94560;
+            color: white;
         }
-        .barcode-card { 
-            background: white; 
-            border: 2px solid #e0e0e0; 
-            border-radius: 15px; 
-            padding: 20px; 
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 700;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .label-hint {
+            font-weight: normal;
+            color: #999;
+            font-size: 11px;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            font-size: 13px;
+        }
+
+        select {
+            font-family: 'Segoe UI', sans-serif;
+            background: white;
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 500px) {
+            .ai-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ai-box {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px;
+            transition: all 0.3s;
+        }
+
+        .ai-box:focus-within {
+            border-color: #e94560;
+            background: #fff;
+        }
+
+        .ai-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .ai-code {
+            background: #e94560;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .ai-name {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .ai-box input {
+            border: none;
+            background: transparent;
+            padding: 5px 0;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .ai-box input:focus {
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: #e94560;
+            color: white;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-success {
+            background: #16c79a;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .btn-print {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-zebra {
+            background: #000;
+            color: #fff;
+            border: 2px solid #ffc107;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .print-options {
+            background: #e3f2fd;
+            border: 2px solid #2196F3;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .print-options.show {
+            display: block;
+        }
+
+        .barcode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .barcode-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 15px;
             text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            page-break-inside: avoid;
         }
-        .barcode-text { 
-            font-family: 'Courier New', monospace; 
-            font-size: 12px; 
-            font-weight: bold; 
-            background: #f0f0f0; 
-            padding: 10px; 
-            border-radius: 5px; 
-            margin: 10px 0;
+
+        .barcode-card:hover {
+            border-color: #e94560;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .barcode-number {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: #e94560;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .barcode-wrapper {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .barcode-card svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .barcode-text {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            font-weight: bold;
+            color: #000;
+            background: #f0f0f0;
+            padding: 8px;
+            border-radius: 6px;
+            margin: 8px 0;
             border-left: 4px solid #e94560;
             word-break: break-all;
         }
-        .scanner-output { 
-            background: #16c79a; 
-            color: white; 
-            padding: 8px; 
-            border-radius: 5px; 
-            font-family: monospace;
+
+        .scanner-output {
+            background: #16c79a;
+            color: white;
+            padding: 6px;
+            border-radius: 6px;
+            margin: 6px 0;
+            font-family: 'Courier New', monospace;
             font-size: 11px;
-            margin: 8px 0;
         }
-        .hidden { display: none !important; }
-        .zebra-panel { 
-            background: #1a1a1a; 
-            border: 2px solid #ffc107; 
-            border-radius: 10px; 
-            padding: 15px; 
+
+        .scanner-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            margin-bottom: 2px;
+        }
+
+        .download-btn {
+            padding: 6px 15px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .print-btn-small {
+            padding: 6px 15px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .info-alert {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: #856404;
+        }
+
+        .zebra-panel {
+            background: #1a1a1a;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
             margin-top: 15px;
             display: none;
         }
-        .zebra-panel.show { display: block; }
-        .zpl-code { 
-            background: #000; 
-            color: #0f0; 
-            padding: 15px; 
-            border-radius: 5px; 
-            font-family: monospace;
+
+        .zebra-panel.show {
+            display: block;
+        }
+
+        .zebra-title {
+            color: #ffc107;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .zpl-code {
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
             font-size: 11px;
+            line-height: 1.5;
+            overflow-x: auto;
             white-space: pre-wrap;
+            word-break: break-all;
             max-height: 150px;
             overflow-y: auto;
         }
-        .copy-btn { 
-            background: #ffc107; 
-            color: #000; 
-            border: none; 
-            padding: 8px 20px; 
-            border-radius: 5px; 
+
+        .copy-btn {
+            background: #ffc107;
+            color: #000;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: bold;
+            font-size: 12px;
             margin-top: 10px;
         }
+
+        .progress-container {
+            display: none;
+            margin-bottom: 15px;
+        }
+
+        .progress-container.show {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #e94560;
+            width: 0%;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+        }
+
+        .empty-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        .action-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-bar .btn {
+            margin-bottom: 0;
+            font-size: 13px;
+            padding: 12px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            transform: translateX(400px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Print styles */
         @media print {
-            body { background: white; }
-            .header, .left-panel, .btn, .zebra-panel { display: none !important; }
-            .barcode-card { border: 1px solid #ccc; page-break-inside: avoid; }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .header, .left-panel, .panel-title, .btn, .zebra-panel, 
+            .progress-container, .info-alert, .toast, .action-bar {
+                display: none !important;
+            }
+            .right-panel {
+                width: 100% !important;
+            }
+            .panel {
+                box-shadow: none;
+                border: none;
+            }
+            .barcode-card {
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+            .barcode-grid {
+                display: block;
+            }
+            .barcode-card {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+        }
+
+        .print-preview-info {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: #2e7d32;
         }
     </style>
+<base target="_blank">
 </head>
 <body>
     <div class="container">
         <div class="header">
             <h1>🏭 Kazım Teknar Barcode Generator</h1>
-            <p>GS1-128 | Direct Afdrukken | Zebra</p>
+            <p>Direct Afdrukken + Zebra Printer | Scanner leest 18 cijfers</p>
         </div>
-        
+
         <div class="main-grid">
             <div class="left-panel">
                 <div class="panel">
-                    <div class="panel-title">⚙️ Instellingen</div>
-                    
-                    <div class="ai-grid">
-                        <div class="ai-box">
-                            <div class="ai-label">
-                                <span class="ai-code">(00)</span>
-                                <span class="ai-name">SSCC - 18</span>
-                            </div>
-                            <input type="text" id="sscc" placeholder="123456789012345678" maxlength="18">
+                    <div class="panel-title">⚙️ Modus Selectie</div>
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" onclick="switchTab('single', this)">ENKEL</button>
+                        <button class="tab-btn" onclick="switchTab('batch', this)">BATCH (32)</button>
+                    </div>
+
+                    <!-- ENKEL MODUS -->
+                    <div id="singleMode">
+                        <div class="info-alert">
+                            <strong>💡 Tip:</strong> Gebruik "Direct Afdrukken" voor normale printers, "Zebra" voor ZPL printers.
                         </div>
-                        <div class="ai-box">
-                            <div class="ai-label">
-                                <span class="ai-code">(01)</span>
-                                <span class="ai-name">GTIN - 14</span>
+
+                        <div class="ai-grid">
+                            <div class="ai-box">
+                                <div class="ai-label">
+                                    <span class="ai-code">(00)</span>
+                                    <span class="ai-name">SSCC - 18 cijfers</span>
+                                </div>
+                                <input type="text" id="s_sscc" placeholder="123456789012345678" maxlength="18">
                             </div>
-                            <input type="text" id="gtin" placeholder="12345678901234" maxlength="14">
+
+                            <div class="ai-box">
+                                <div class="ai-label">
+                                    <span class="ai-code">(01)</span>
+                                    <span class="ai-name">GTIN - 14 cijfers</span>
+                                </div>
+                                <input type="text" id="s_gtin" placeholder="12345678901234" maxlength="14">
+                            </div>
+
+                            <div class="ai-box">
+                                <div class="ai-label">
+                                    <span class="ai-code">(10)</span>
+                                    <span class="ai-name">Lotnummer</span>
+                                </div>
+                                <input type="text" id="s_lot" placeholder="LOT2024001">
+                            </div>
+
+                            <div class="ai-box">
+                                <div class="ai-label">
+                                    <span class="ai-code">(37)</span>
+                                    <span class="ai-name">Aantal (Colli)</span>
+                                </div>
+                                <input type="text" id="s_colli" placeholder="24">
+                            </div>
+
+                            <div class="ai-box">
+                                <div class="ai-label">
+                                    <span class="ai-code">(341)</span>
+                                    <span class="ai-name">Gewicht KG</span>
+                                </div>
+                                <input type="text" id="s_weight" placeholder="001250=12.5kg" maxlength="6">
+                            </div>
+
+                            <div class="ai-box">
+                                <div class="ai-label">
+                                    <span class="ai-code">(15)</span>
+                                    <span class="ai-name">THT - JJAAMM</span>
+                                </div>
+                                <input type="text" id="s_tht" placeholder="251231" maxlength="6">
+                            </div>
                         </div>
-                        <div class="ai-box">
-                            <div class="ai-label">
-                                <span class="ai-code">(10)</span>
-                                <span class="ai-name">Lot</span>
+
+                        <button class="btn btn-primary" onclick="generateSingle()" style="margin-top:15px;">
+                            🎨 BARCODE MAKEN
+                        </button>
+
+                        <button class="btn btn-print" onclick="showPrintOptions()">
+                            🖨️ DIRECT AFDDRUKKEN
+                        </button>
+
+                        <div class="print-options" id="printOptions">
+                            <div class="print-preview-info">
+                                <strong>Print Instellingen:</strong><br>
+                                • Papier: A4 of Label (10x15cm)<br>
+                                • Layout: Landscape voor meer barcodes<br>
+                                • Marges: Minimum
                             </div>
-                            <input type="text" id="lot" placeholder="LOT001">
+                            <div class="input-group">
+                                <label>Aantal Kopieën</label>
+                                <input type="number" id="printCopies" value="1" min="1" max="10" style="font-family:Segoe UI;">
+                            </div>
+                            <div class="input-group">
+                                <label>Papier Formaat</label>
+                                <select id="paperSize">
+                                    <option value="a4">A4 (Standaard)</option>
+                                    <option value="a5">A5 (Klein)</option>
+                                    <option value="10x15">Label 10x15cm</option>
+                                    <option value="10x10">Label 10x10cm</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-success" onclick="printSingle()">
+                                🖨️ NU AFDDRUKKEN
+                            </button>
                         </div>
-                        <div class="ai-box">
-                            <div class="ai-label">
-                                <span class="ai-code">(37)</span>
-                                <span class="ai-name">Colli</span>
-                            </div>
-                            <input type="text" id="colli" placeholder="24">
-                        </div>
-                        <div class="ai-box">
-                            <div class="ai-label">
-                                <span class="ai-code">(341)</span>
-                                <span class="ai-name">KG - 6</span>
-                            </div>
-                            <input type="text" id="weight" placeholder="001250" maxlength="6">
-                        </div>
-                        <div class="ai-box">
-                            <div class="ai-label">
-                                <span class="ai-code">(15)</span>
-                                <span class="ai-name">THT - 6</span>
-                            </div>
-                            <input type="text" id="tht" placeholder="251231" maxlength="6">
+
+                        <button class="btn btn-zebra" onclick="showZPLSingle()">
+                            🦓 ZEBRA ZPL CODE
+                        </button>
+
+                        <div class="zebra-panel" id="zebraPanelSingle">
+                            <div class="zebra-title">🦓 Zebra Printer ZPL Code</div>
+                            <div class="zpl-code" id="zplCodeSingle"></div>
+                            <button class="copy-btn" onclick="copyZPL('zplCodeSingle')">📋 KOPIEREN</button>
                         </div>
                     </div>
-                    
-                    <button class="btn btn-primary" onclick="generate()" style="margin-top:15px;">
-                        🎨 MAKEN
-                    </button>
-                    <button class="btn btn-print" onclick="window.print()">
-                        🖨️ AFDDRUKKEN
-                    </button>
-                    <button class="btn btn-zebra" onclick="showZPL()">
-                        🦓 ZEBRA
-                    </button>
-                    
-                    <div class="zebra-panel" id="zebraPanel">
-                        <div style="color:#ffc107;font-weight:bold;margin-bottom:10px;">🦓 ZPL Code</div>
-                        <div class="zpl-code" id="zplCode"></div>
-                        <button class="copy-btn" onclick="copyZPL()">📋 KOPIEREN</button>
+
+                    <!-- BATCH MODUS -->
+                    <div id="batchMode" class="hidden">
+                        <div class="info-alert">
+                            <strong>⚠️ Batch:</strong> Max 32 stuks. Direct afdrukken werkt met alle printers!
+                        </div>
+
+                        <div class="input-group">
+                            <label>SSCC Lijst <span class="label-hint">(1 per regel)</span></label>
+                            <textarea id="batch_sscc_list" placeholder="123456789012345678&#10;123456789012345679"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Gemeenschappelijke Velden</label>
+                            <div class="ai-grid" style="margin-top:10px;">
+                                <div class="ai-box">
+                                    <div class="ai-label">
+                                        <span class="ai-code">(01)</span>
+                                        <span class="ai-name">GTIN</span>
+                                    </div>
+                                    <input type="text" id="b_gtin" placeholder="14 cijfers" maxlength="14">
+                                </div>
+                                <div class="ai-box">
+                                    <div class="ai-label">
+                                        <span class="ai-code">(10)</span>
+                                        <span class="ai-name">Lot</span>
+                                    </div>
+                                    <input type="text" id="b_lot" placeholder="Lotnummer">
+                                </div>
+                                <div class="ai-box">
+                                    <div class="ai-label">
+                                        <span class="ai-code">(37)</span>
+                                        <span class="ai-name">Aantal</span>
+                                    </div>
+                                    <input type="text" id="b_colli" placeholder="Colli">
+                                </div>
+                                <div class="ai-box">
+                                    <div class="ai-label">
+                                        <span class="ai-code">(341)</span>
+                                        <span class="ai-name">Gewicht</span>
+                                    </div>
+                                    <input type="text" id="b_weight" placeholder="6 cijfers" maxlength="6">
+                                </div>
+                                <div class="ai-box">
+                                    <div class="ai-label">
+                                        <span class="ai-code">(15)</span>
+                                        <span class="ai-name">THT</span>
+                                    </div>
+                                    <input type="text" id="b_tht" placeholder="JJAAMM" maxlength="6">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="progress-container" id="progressContainer">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill">0%</div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-success" onclick="generateBatch()">
+                            🏭 BATCH MAKEN
+                        </button>
+
+                        <button class="btn btn-print" onclick="printBatch()">
+                            🖨️ ALLES AFDDRUKKEN
+                        </button>
+
+                        <button class="btn btn-zebra" onclick="showZPLBatch()">
+                            🦓 ALLE ZEBRA CODES
+                        </button>
+
+                        <div class="zebra-panel" id="zebraPanelBatch">
+                            <div class="zebra-title">🦓 Alle Zebra ZPL Codes</div>
+                            <div class="zpl-code" id="zplCodeBatch"></div>
+                            <button class="copy-btn" onclick="copyZPL('zplCodeBatch')">📋 ALLES KOPIEREN</button>
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                        <button class="btn btn-warning" onclick="clearAll()">🗑️ WISSEN</button>
+                        <button class="btn btn-success" onclick="downloadAll()">💾 DL PNG</button>
                     </div>
                 </div>
             </div>
-            
+
             <div class="right-panel">
-                <div class="panel">
-                    <div class="panel-title">🎯 Resultaat</div>
-                    <div id="result" class="hidden" style="text-align:center;">
-                        <div class="barcode-card">
-                            <svg id="barcode"></svg>
-                            <div class="barcode-text" id="displayText"></div>
+                <div class="panel" style="min-height:600px;">
+                    <div class="panel-title">🎯 Barcode Voorbeeld</div>
+
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">📦</div>
+                        <h3>Geen Barcode</h3>
+                        <p>Voer gegevens in om te beginnen</p>
+                    </div>
+
+                    <div id="singleResult" class="hidden" style="text-align:center; padding:20px;">
+                        <div style="background:white; padding:25px; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.1); display:inline-block; max-width:100%;">
+                            <div class="barcode-wrapper">
+                                <svg id="singleBarcode"></svg>
+                            </div>
+                            <div class="barcode-text" id="singleDisplayText"></div>
                             <div class="scanner-output">
-                                <div style="font-size:9px;opacity:0.8;">SCANNER LEEST:</div>
-                                <div id="scannerText"></div>
+                                <div class="scanner-label">Scanner Leest:</div>
+                                <div id="singleScannerText"></div>
+                            </div>
+                            <div style="margin-top:15px;">
+                                <button class="download-btn" onclick="downloadSingle()">💾 DL</button>
+                                <button class="print-btn-small" onclick="printSingle()">🖨️ PRINT</button>
                             </div>
                         </div>
                     </div>
-                    <div id="empty" style="text-align:center;padding:50px;color:#999;">
-                        <div style="font-size:60px;margin-bottom:20px;">📦</div>
-                        <p>Voer gegevens in</p>
-                    </div>
+
+                    <div id="batchResult" class="barcode-grid hidden"></div>
                 </div>
             </div>
         </div>
     </div>
 
+    <div class="toast" id="toast"></div>
+
     <script>
-        function generate() {
-            const sscc = document.getElementById('sscc').value.trim();
-            const gtin = document.getElementById('gtin').value.trim();
-            const lot = document.getElementById('lot').value.trim();
-            const colli = document.getElementById('colli').value.trim();
-            const weight = document.getElementById('weight').value.trim();
-            const tht = document.getElementById('tht').value.trim();
-            
-            if (!sscc || sscc.length !== 18) {
-                alert('SSCC 18 cijfers verplicht!');
-                return;
+        let currentMode = 'single';
+        let generatedBarcodes = [];
+        let currentZPL = '';
+
+        function switchTab(mode, btn) {
+            currentMode = mode;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (mode === 'single') {
+                document.getElementById('singleMode').classList.remove('hidden');
+                document.getElementById('batchMode').classList.add('hidden');
+            } else {
+                document.getElementById('singleMode').classList.add('hidden');
+                document.getElementById('batchMode').classList.remove('hidden');
             }
-            
-            let data = sscc;
-            let display = '(00)' + sscc;
-            
-            if (gtin && gtin.length === 14) {
-                data += gtin;
-                display += '(01)' + gtin;
-            }
-            if (lot) {
-                data += lot;
-                display += '(10)' + lot;
-            }
-            if (colli) {
-                data += colli;
-                display += '(37)' + colli;
-            }
-            if (weight && weight.length === 6) {
-                data += weight;
-                display += '(341)' + weight;
-            }
-            if (tht && tht.length === 6) {
-                data += tht;
-                display += '(15)' + tht;
-            }
-            
-            document.getElementById('empty').classList.add('hidden');
-            document.getElementById('result').classList.remove('hidden');
-            
-            JsBarcode('#barcode', data, {
-                format: 'CODE128',
-                lineColor: '#000',
-                background: '#fff',
-                width: 2,
-                height: 100,
-                displayValue: false,
-                margin: 10
-            });
-            
-            document.getElementById('displayText').textContent = display;
-            document.getElementById('scannerText').textContent = sscc;
-            
-            const zpl = `^XA
+
+            clearAll();
+        }
+
+        function generateBarcodeData(sscc, gtin, lot, colli, weight, tht) {
+            let data = '';
+            if (sscc && sscc.length === 18) data += sscc;
+            if (gtin && gtin.length === 14) data += gtin;
+            if (lot) data += lot;
+            if (colli) data += colli;
+            if (weight && weight.length === 6) data += weight;
+            if (tht && tht.length === 6) data += tht;
+            return data;
+        }
+
+        function generateDisplayText(sscc, gtin, lot, colli, weight, tht) {
+            let parts = [];
+            if (sscc && sscc.length === 18) parts.push('(00)' + sscc);
+            if (gtin && gtin.length === 14) parts.push('(01)' + gtin);
+            if (lot) parts.push('(10)' + lot);
+            if (colli) parts.push('(37)' + colli);
+            if (weight && weight.length === 6) parts.push('(341)' + weight);
+            if (tht && tht.length === 6) parts.push('(15)' + tht);
+            return parts.join('');
+        }
+
+        function generateZPL(data, displayText, sscc) {
+            return `^XA
 ^PW800
 ^LL600
 ^FO50,50
@@ -308,34 +826,348 @@
 ^FD>${data}^FS
 ^FO50,170
 ^A0N,25,25
-^FD${display}^FS
+^FD${displayText}^FS
 ^FO50,210
 ^A0N,20,20
 ^FDSSCC: ${sscc}^FS
 ^XZ`;
-            document.getElementById('zplCode').textContent = zpl;
         }
-        
-        function showZPL() {
-            document.getElementById('zebraPanel').classList.toggle('show');
+
+        function generateSingle() {
+            const sscc = document.getElementById('s_sscc').value.trim();
+            const gtin = document.getElementById('s_gtin').value.trim();
+            const lot = document.getElementById('s_lot').value.trim();
+            const colli = document.getElementById('s_colli').value.trim();
+            const weight = document.getElementById('s_weight').value.trim();
+            const tht = document.getElementById('s_tht').value.trim();
+
+            if (!sscc || sscc.length !== 18) {
+                showToast('SSCC (18 cijfers) is verplicht!');
+                return;
+            }
+
+            const barcodeData = generateBarcodeData(sscc, gtin, lot, colli, weight, tht);
+            const displayText = generateDisplayText(sscc, gtin, lot, colli, weight, tht);
+
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('batchResult').classList.add('hidden');
+            document.getElementById('singleResult').classList.remove('hidden');
+
+            try {
+                JsBarcode('#singleBarcode', barcodeData, {
+                    format: 'CODE128',
+                    lineColor: '#000',
+                    background: '#fff',
+                    width: 2,
+                    height: 100,
+                    displayValue: false,
+                    margin: 10
+                });
+
+                document.getElementById('singleDisplayText').textContent = displayText;
+                document.getElementById('singleScannerText').textContent = sscc;
+
+                currentZPL = generateZPL(barcodeData, displayText, sscc);
+
+                generatedBarcodes = [{
+                    id: 'singleBarcode',
+                    data: barcodeData,
+                    display: displayText,
+                    zpl: currentZPL,
+                    filename: 'SSCC_' + sscc
+                }];
+
+                showToast('Barcode gemaakt! Klik op PRINT.');
+            } catch (e) {
+                showToast('Fout: ' + e.message);
+            }
         }
-        
-        function copyZPL() {
-            navigator.clipboard.writeText(document.getElementById('zplCode').textContent);
-            alert('ZPL gekopieerd!');
+
+        function showPrintOptions() {
+            document.getElementById('printOptions').classList.toggle('show');
         }
-        
-        document.getElementById('sscc').addEventListener('input', function() {
-            this.value = this.value.replace(/\D/g, '').substr(0, 18);
+
+        function printSingle() {
+            if (generatedBarcodes.length === 0) {
+                showToast('Eerst barcode maken!');
+                return;
+            }
+
+            const copies = parseInt(document.getElementById('printCopies').value) || 1;
+
+            // Print voorbereiden
+            const originalTitle = document.title;
+            document.title = 'Kazım Teknar - SSCC: ' + generatedBarcodes[0].filename;
+
+            // Meerdere keren printen via CSS
+            let printStyles = '';
+            for (let i = 1; i < copies; i++) {
+                printStyles += `
+                    @media print {
+                        .barcode-card { page-break-after: always; }
+                    }
+                `;
+            }
+
+            const styleSheet = document.createElement('style');
+            styleSheet.innerText = printStyles;
+            document.head.appendChild(styleSheet);
+
+            window.print();
+
+            // Cleanup
+            setTimeout(() => {
+                document.title = originalTitle;
+                document.head.removeChild(styleSheet);
+            }, 1000);
+        }
+
+        async function generateBatch() {
+            const ssccListText = document.getElementById('batch_sscc_list').value.trim();
+            const gtin = document.getElementById('b_gtin').value.trim();
+            const lot = document.getElementById('b_lot').value.trim();
+            const colli = document.getElementById('b_colli').value.trim();
+            const weight = document.getElementById('b_weight').value.trim();
+            const tht = document.getElementById('b_tht').value.trim();
+
+            if (!ssccListText) {
+                showToast('SSCC lijst is verplicht!');
+                return;
+            }
+
+            const ssccList = ssccListText.split('\n').map(s => s.trim()).filter(s => s);
+
+            if (ssccList.length === 0 || ssccList.length > 32) {
+                showToast('Min 1, max 32 SSCC!');
+                return;
+            }
+
+            for (let sscc of ssccList) {
+                if (sscc.length !== 18) {
+                    showToast('SSCC moet 18 cijfers: ' + sscc);
+                    return;
+                }
+            }
+
+            document.getElementById('progressContainer').classList.add('show');
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('singleResult').classList.add('hidden');
+            const batchContainer = document.getElementById('batchResult');
+            batchContainer.classList.remove('hidden');
+            batchContainer.innerHTML = '';
+
+            generatedBarcodes = [];
+            let allZPL = '';
+
+            for (let i = 0; i < ssccList.length; i++) {
+                const sscc = ssccList[i];
+                const barcodeData = generateBarcodeData(sscc, gtin, lot, colli, weight, tht);
+                const displayText = generateDisplayText(sscc, gtin, lot, colli, weight, tht);
+                const zpl = generateZPL(barcodeData, displayText, sscc);
+                const svgId = 'batchSvg_' + i;
+
+                allZPL += `--- Barcode ${i + 1} ---\n${zpl}\n\n`;
+
+                const card = document.createElement('div');
+                card.className = 'barcode-card';
+                card.innerHTML = `
+                    <div class="barcode-number">${i + 1}</div>
+                    <div class="barcode-wrapper">
+                        <svg id="${svgId}"></svg>
+                    </div>
+                    <div class="barcode-text">${displayText}</div>
+                    <div class="scanner-output">
+                        <div class="scanner-label">Scanner:</div>
+                        ${sscc}
+                    </div>
+                    <div>
+                        <button class="download-btn" onclick="downloadSvg('${svgId}', '${sscc}', '${displayText}')">💾 DL</button>
+                        <button class="print-btn-small" onclick="printCard(this)">🖨️ PRINT</button>
+                    </div>
+                `;
+                batchContainer.appendChild(card);
+
+                await new Promise(resolve => setTimeout(resolve, 50));
+
+                try {
+                    JsBarcode('#' + svgId, barcodeData, {
+                        format: 'CODE128',
+                        lineColor: '#000',
+                        background: '#fff',
+                        width: 2,
+                        height: 80,
+                        displayValue: false,
+                        margin: 10
+                    });
+
+                    generatedBarcodes.push({
+                        id: svgId,
+                        data: barcodeData,
+                        display: displayText,
+                        zpl: zpl,
+                        filename: 'SSCC_' + sscc
+                    });
+                } catch (e) {}
+
+                document.getElementById('progressFill').style.width = Math.round(((i + 1) / ssccList.length) * 100) + '%';
+                document.getElementById('progressFill').textContent = Math.round(((i + 1) / ssccList.length) * 100) + '%';
+            }
+
+            currentZPL = allZPL;
+
+            setTimeout(() => {
+                document.getElementById('progressContainer').classList.remove('show');
+            }, 1000);
+
+            showToast(ssccList.length + ' barcodes klaar! Klik op ALLES AFDDRUKKEN.');
+        }
+
+        function printBatch() {
+            if (generatedBarcodes.length === 0) {
+                showToast('Eerst batch maken!');
+                return;
+            }
+
+            window.print();
+        }
+
+        function printCard(btn) {
+            const card = btn.closest('.barcode-card');
+            const cards = document.querySelectorAll('.barcode-card');
+
+            // Hide other cards temporarily
+            cards.forEach(c => {
+                if (c !== card) c.style.display = 'none';
+            });
+
+            window.print();
+
+            // Restore
+            setTimeout(() => {
+                cards.forEach(c => c.style.display = '');
+            }, 500);
+        }
+
+        function showZPLSingle() {
+            if (!currentZPL) {
+                showToast('Eerst barcode maken!');
+                return;
+            }
+            document.getElementById('zplCodeSingle').textContent = currentZPL;
+            document.getElementById('zebraPanelSingle').classList.add('show');
+        }
+
+        function showZPLBatch() {
+            if (!currentZPL) {
+                showToast('Eerst batch maken!');
+                return;
+            }
+            document.getElementById('zplCodeBatch').textContent = currentZPL;
+            document.getElementById('zebraPanelBatch').classList.add('show');
+        }
+
+        function copyZPL(elementId) {
+            navigator.clipboard.writeText(document.getElementById(elementId).textContent).then(() => {
+                showToast('ZPL gekopieerd!');
+            });
+        }
+
+        function downloadSvg(svgId, filename, displayText) {
+            const svg = document.getElementById(svgId);
+            const svgData = new XMLSerializer().serializeToString(svg);
+
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+
+            img.onload = function() {
+                canvas.width = img.width;
+                canvas.height = img.height + 60;
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+                ctx.fillStyle = '#000';
+                ctx.font = 'bold 12px Courier New';
+                ctx.textAlign = 'center';
+                ctx.fillText(displayText, canvas.width / 2, img.height + 25);
+
+                const link = document.createElement('a');
+                link.download = filename + '.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            };
+
+            img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+        }
+
+        function downloadSingle() {
+            if (generatedBarcodes.length > 0) {
+                const item = generatedBarcodes[0];
+                downloadSvg(item.id, item.filename, item.display);
+            }
+        }
+
+        function downloadAll() {
+            if (generatedBarcodes.length === 0) {
+                showToast('Eerst barcodes maken!');
+                return;
+            }
+            generatedBarcodes.forEach((item, index) => {
+                setTimeout(() => downloadSvg(item.id, item.filename, item.display), index * 300);
+            });
+            showToast('Download gestart!');
+        }
+
+        function clearAll() {
+            document.getElementById('emptyState').classList.remove('hidden');
+            document.getElementById('singleResult').classList.add('hidden');
+            document.getElementById('batchResult').classList.add('hidden');
+            document.getElementById('batchResult').innerHTML = '';
+            document.getElementById('zebraPanelSingle').classList.remove('show');
+            document.getElementById('zebraPanelBatch').classList.remove('show');
+            document.getElementById('printOptions').classList.remove('show');
+            generatedBarcodes = [];
+            currentZPL = '';
+
+            if (currentMode === 'single') {
+                ['s_sscc', 's_gtin', 's_lot', 's_colli', 's_weight', 's_tht'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+            } else {
+                document.getElementById('batch_sscc_list').value = '';
+            }
+
+            showToast('Alles gewist!');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Validaties
+        ['s_sscc'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '').substr(0, 18);
+            });
         });
-        document.getElementById('gtin').addEventListener('input', function() {
-            this.value = this.value.replace(/\D/g, '').substr(0, 14);
+
+        ['s_gtin', 'b_gtin'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '').substr(0, 14);
+            });
         });
-        document.getElementById('weight').addEventListener('input', function() {
-            this.value = this.value.replace(/\D/g, '').substr(0, 6);
-        });
-        document.getElementById('tht').addEventListener('input', function() {
-            this.value = this.value.replace(/\D/g, '').substr(0, 6);
+
+        ['s_weight', 'b_weight', 's_tht', 'b_tht'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '').substr(0, 6);
+            });
         });
     </script>
 </body>
